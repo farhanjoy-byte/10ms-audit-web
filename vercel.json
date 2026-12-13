@@ -1,0 +1,48 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/audit.js": {
+      "maxDuration": 60
+    },
+    "api/schedule.js": {
+      "maxDuration": 30
+    },
+    "api/mappings.js": {
+      "maxDuration": 30
+    },
+    "api/overrides.js": {
+      "maxDuration": 30
+    },
+    "api/settings.js": {
+      "maxDuration": 30
+    },
+    "api/login.js": {
+      "maxDuration": 20
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron-renew",
+      "schedule": "30 18 * * *"
+    }
+  ]
+}

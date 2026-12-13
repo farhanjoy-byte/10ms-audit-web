@@ -1,0 +1,15 @@
+{
+  "name": "10ms-audit-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "10MS content-completeness audit — fast web version of the Project Tracking Automation sheet",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "test": "node tests/run.js testdata/sheets.json testdata/Code.gs && node tests/admin.js testdata/sheets.json"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "jose": "^5.9.6"
+  }
+}
